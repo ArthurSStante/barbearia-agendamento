@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Paleta da marca (igual à landing page Barbearia Navalha).
+ * Contraste: dourado sobre preto ≈ 8:1; texto preto sobre dourado ≈ 8:1.
+ * Nunca use texto branco sobre dourado.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0a0a0a; /* fundo principal (preto) */
+  --ink-soft: #141414; /* fundo de faixas alternadas */
+  --ink-card: #1c1c1c; /* fundo de cards */
+  --line: #2e2e2e; /* bordas sutis */
+  --gold: #c9a227; /* destaque dourado */
+  --gold-light: #e0bd4f; /* hover dos botões dourados */
+  --cream: #f5f2ea; /* texto principal (branco quente) */
+  --muted: #b3ada0; /* texto secundário */
+  --danger: #f08a7e; /* mensagens de erro (contraste alto sobre o preto) */
 }
 
+/* Transforma as variáveis acima em classes do Tailwind (bg-gold, text-cream...). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-card: var(--ink-card);
+  --color-line: var(--line);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-cream: var(--cream);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+
+  /* Fontes carregadas no layout.tsx via next/font. */
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* Contorno dourado ao navegar pelo teclado (não aparece no clique do mouse). */
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Desliga animações para quem pediu "reduzir movimento" no sistema. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
