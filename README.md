@@ -2,6 +2,13 @@
 
 Sistema de agendamento online para uma barbearia: o **cliente marca o horário sozinho** em poucos toques e o **dono gerencia a agenda** num painel protegido por login.
 
+**🔗 Site no ar:** <https://barbearia-agendamento-topaz.vercel.app>
+
+| Página | Link |
+|---|---|
+| Agendamento do cliente | [/agendar](https://barbearia-agendamento-topaz.vercel.app/agendar) |
+| Painel do dono (pede login) | [/admin](https://barbearia-agendamento-topaz.vercel.app/admin) |
+
 > **Projeto fictício para portfólio** – desenvolvido por Arthur Stante. A barbearia não existe; os dados de serviços e barbeiros são de exemplo. Ele segue o mesmo visual da landing page Barbearia Navalha (preto, dourado e branco, títulos com fonte serifada).
 
 ---
@@ -240,8 +247,12 @@ src/
 ## Deploy na Vercel
 
 1. Importe o repositório em [vercel.com/new](https://vercel.com/new).
-2. Em **Environment Variables**, cadastre as mesmas variáveis do `.env.local`.
+2. Em **Environment Variables**, cadastre `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+   Só as duas `NEXT_PUBLIC_…` são necessárias, com o tipo **Config** (a Vercel não aceita o tipo *Secret* com o prefixo `NEXT_PUBLIC_`, que já é público por definição). Não envie a `SUPABASE_SERVICE_ROLE_KEY`.
 3. Faça o deploy. O banco continua no Supabase; nada muda no `schema.sql`.
+4. Se cadastrar ou trocar variáveis depois, faça um **Redeploy**: valores `NEXT_PUBLIC_…` são gravados durante o build.
+
+Versão publicada: <https://barbearia-agendamento-topaz.vercel.app>
 
 ---
 
