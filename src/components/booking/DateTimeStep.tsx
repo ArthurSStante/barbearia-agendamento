@@ -38,7 +38,9 @@ export default function DateTimeStep(props: Props) {
                 aria-pressed={selected}
                 aria-label={formatLongDate(date)}
                 className={`flex w-16 flex-col items-center rounded-xl border py-2 transition-colors ${
-                  selected ? "border-gold bg-gold text-ink" : "border-line bg-ink-card hover:border-gold/60"
+                  // Hover neutro (borda clara): dourado fica só para o dia selecionado,
+                  // senão o dia sob o cursor parece escolhido.
+                  selected ? "border-gold bg-gold text-ink" : "border-line bg-ink-card hover:border-cream/40"
                 }`}
               >
                 <span className="text-xs uppercase">{chip.weekday}</span>
@@ -84,7 +86,7 @@ export default function DateTimeStep(props: Props) {
                             onClick={() => onSelectSlot(slot)}
                             aria-pressed={selected}
                             className={`min-h-11 w-full rounded-lg border text-sm font-semibold transition-colors ${
-                              selected ? "border-gold bg-gold text-ink" : "border-line bg-ink-card hover:border-gold/60"
+                              selected ? "border-gold bg-gold text-ink" : "border-line bg-ink-card hover:border-cream/40"
                             }`}
                           >
                             {slot.label}
